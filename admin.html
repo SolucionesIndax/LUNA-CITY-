@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUNACITY | Dashboard Administrativo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        body {
+            background: #050505;
+            color: #fff;
+            padding-top: 5rem;
+        }
+
+        .admin-nav {
+            background: #0a0a0a;
+            border-bottom: 1px solid #222;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .sidebar {
+            width: 250px;
+            position: fixed;
+            left: 0;
+            top: 70px;
+            height: calc(100% - 70px);
+            background: #0a0a0a;
+            border-right: 1px solid #222;
+            padding: 2rem;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 3rem;
+        }
+
+        .stat-card {
+            background: #0d0d0d;
+            border: 1px solid #1a1a1a;
+            padding: 2rem;
+        }
+
+        .table-container {
+            background: #0d0d0d;
+            border: 1px solid #1a1a1a;
+            margin-top: 2rem;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: #111;
+            padding: 1.2rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.7rem;
+        }
+
+        td {
+            border-top: 1px solid #1a1a1a;
+            padding: 1.2rem;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .badge-pending {
+            background: #5a3e00;
+            color: #ffca28;
+        }
+
+        .badge-shipped {
+            background: #004d40;
+            color: #4db6ac;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            background: transparent;
+            border: 1px solid #333;
+            color: #fff;
+        }
+
+        .btn-sm:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .modal-admin {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content-admin {
+            background: #0d0d0d;
+            border: 1px solid #222;
+            padding: 3rem;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background: #050505;
+            border: 1px solid #222;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="admin-nav">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="font-family: 'Outfit'; letter-spacing: 0.3em; font-size: 1.2rem;">LUNACITY <span
+                    style="font-weight: 300; opacity: 0.5;">ADMIN</span></div>
+            <a href="index.html" style="color: #fff; text-decoration: none; font-size: 0.8rem; opacity: 0.7;">VOLVER AL
+                SITIO</a>
+        </div>
+    </nav>
+
+    <div class="sidebar">
+        <div style="display: flex; flex-direction: column; gap: 2rem;">
+            <a href="#" class="active"
+                style="color: #fff; text-decoration: none; font-size: 0.8rem; letter-spacing: 0.1em;"><i
+                    class="fa-solid fa-chart-line" style="margin-right: 15px;"></i> DASHBOARD</a>
+            <a href="#" style="color: #888; text-decoration: none; font-size: 0.8rem; letter-spacing: 0.1em;"><i
+                    class="fa-solid fa-box" style="margin-right: 15px;"></i> PRODUCTOS</a>
+            <a href="#" style="color: #888; text-decoration: none; font-size: 0.8rem; letter-spacing: 0.1em;"><i
+                    class="fa-solid fa-receipt" style="margin-right: 15px;"></i> ÓRDENES</a>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+            <h2>Visión General</h2>
+            <button id="add-product-btn" class="btn-primary" style="padding: 0.8rem 2rem;">+ NUEVO PRODUCTO</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+            <div class="stat-card">
+                <div style="color: #444; font-size: 0.7rem; margin-bottom: 1rem;">VENTAS TOTALES</div>
+                <div id="stat-sales" style="font-size: 2rem; font-weight: 800;">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <div style="color: #444; font-size: 0.7rem; margin-bottom: 1rem;">ÓRDENES</div>
+                <div id="stat-orders" style="font-size: 2rem; font-weight: 800;">0</div>
+            </div>
+            <div class="stat-card">
+                <div style="color: #444; font-size: 0.7rem; margin-bottom: 1rem;">STOCK BAJO</div>
+                <div id="stat-low-stock" style="font-size: 2rem; font-weight: 800; color: #ff5252;">0</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <h3 style="padding: 2rem; border-bottom: 1px solid #1a1a1a;">Productos en Inventario</h3>
+            <table id="admin-product-table">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-product-body">
+                    <!-- Products -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-container" style="margin-top: 4rem;">
+            <h3 style="padding: 2rem; border-bottom: 1px solid #1a1a1a;">Órdenes Recientes</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Orden</th>
+                        <th>Cliente</th>
+                        <th>Total</th>
+                        <th>Fecha</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-order-body">
+                    <!-- Orders -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Add Product Modal -->
+    <div id="product-modal" class="modal-admin">
+        <div class="modal-content-admin">
+            <h3 style="margin-bottom: 2rem;">Añadir Producto</h3>
+            <input type="text" id="p-name" placeholder="Nombre del Producto">
+            <select id="p-cat">
+                <option value="OUTERWEAR">OUTERWEAR</option>
+                <option value="TOPS">TOPS</option>
+                <option value="ACCESSORIES">ACCESSORIES</option>
+            </select>
+            <input type="number" id="p-price" placeholder="Precio (USD)">
+            <input type="number" id="p-stock" placeholder="Stock Inicial">
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <button id="save-product" class="btn-primary" style="flex-grow: 1;">GUARDAR</button>
+                <button id="close-admin-modal"
+                    style="background: transparent; color: #888; border: none; cursor: pointer;">CANCELAR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/state.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

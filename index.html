@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUNACITY | Premium Streetwear Luxury</title>
+    
+    <!-- Meta Tags for SEO -->
+    <meta name="description" content="LUNACITY - Premium Streetwear Luxury. Explora nuestra colección exclusiva de hoodies, t-shirts y accesorios de alta gama.">
+    <meta property="og:title" content="LUNACITY | Seize the Night">
+    <meta property="og:description" content="Streetwear de lujo para la noche.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&family=Outfit:wght@500;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress" style="position: fixed; top: 0; left: 0; height: 3px; background: white; z-index: 2005; width: 0%;"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container">
+            <div class="nav-links">
+                <a href="#shop" data-i18n="nav_shop">Colección</a>
+                <a href="#" data-i18n="nav_lookbook">Lookbook</a>
+                <a href="admin.html" data-i18n="nav_admin">Admin</a>
+            </div>
+
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/images/logo.png" alt="LUNACITY Logo" onerror="this.src='https://placehold.co/200x80/000000/FFFFFF?text=LUNACITY'">
+                </a>
+            </div>
+
+            <div class="nav-icons">
+                <a href="#" id="lang-toggle-btn" class="lang-text" title="Cambiar Idioma">ES/EN</a>
+                <a href="#" id="auth-btn" title="Mi Cuenta"><i class="fa-regular fa-user"></i></a>
+                <a href="#" id="cart-toggle-btn" style="position: relative;" title="Bolsa de Compras">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-counter" style="position: absolute; top: -10px; right: -12px; background: white; color: black; font-size: 0.65rem; padding: 2px 6px; border-radius: 50%; display: none; font-weight: 800;">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 data-i18n="brand_name">LUNACITY</h1>
+            <p class="hero-subtitle" data-i18n="hero_phrase">SEIZE THE NIGHT</p>
+            <div style="display: flex; gap: 1.5rem; justify-content: center;">
+                <a href="#shop" class="btn-primary" data-i18n="hero_btn_shop">Comprar Ahora</a>
+                <a href="#" class="btn-outline" data-i18n="hero_btn_look">Lookbook</a>
+            </div>
+        </div>
+        
+        <!-- Decorative element -->
+        <div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite;">
+            <i class="fa-solid fa-chevron-down" style="opacity: 0.5;"></i>
+        </div>
+    </section>
+
+    <!-- Featured Section -->
+    <section id="shop" class="container" style="padding: 15rem 0;">
+        <div style="margin-bottom: 6rem; text-align: center;">
+            <h2 class="section-title" data-i18n="shop_title">Moon Drops</h2>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;" data-i18n="shop_desc">Ediciones ultra-limitadas. Una vez agotadas, no volverán.</p>
+        </div>
+        
+        <div id="product-grid" class="product-grid">
+            <!-- JavaScript will populate this -->
+            <div class="loading-spinner" style="grid-column: 1/-1; text-align: center; padding: 5rem;">
+                <i class="fa-solid fa-circle-notch fa-spin fa-2x"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Side Cart -->
+    <div id="side-cart">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; border-bottom: 1px solid #222; padding-bottom: 1.5rem;">
+            <h3 data-i18n="cart_title">Bolsa de Compras</h3>
+            <button id="close-cart-btn" style="background: none; border: none; color: white; cursor: pointer; font-size: 1.5rem;"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div id="cart-container" style="flex-grow: 1; overflow-y: auto; margin-bottom: 2rem;">
+            <!-- Cart items -->
+        </div>
+
+        <div style="border-top: 1px solid #222; padding-top: 2rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 2rem; font-size: 1.2rem; font-weight: 700;">
+                <span data-i18n="cart_total">Total</span>
+                <span id="cart-total-price">$0.00 USD</span>
+            </div>
+            <button id="checkout-action-btn" class="btn-primary" style="width: 100%;" data-i18n="cart_checkout_btn">Finalizar Orden</button>
+            <p style="text-align: center; font-size: 0.7rem; color: var(--text-muted); margin-top: 1.5rem;" data-i18n="cart_disclaimer">Impuestos y envío calculados al finalizar.</p>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="global-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 1500; display: none;"></div>
+    
+    <div id="login-modal" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--bg-card); padding: 4rem; z-index: 3000; border: 1px solid #222; width: 90%; max-width: 450px; text-align: center; display: none;">
+        <h2 style="margin-bottom: 1rem;" data-i18n="auth_title">LUNACITY ID</h2>
+        <p style="color: var(--text-muted); margin-bottom: 3rem; font-size: 0.9rem;" data-i18n="auth_desc">Accede a preventas y lanzamientos exclusivos.</p>
+        
+        <button id="google-login-simulator" class="btn-primary" style="width: 100%; background: #fff; color: #000; display: flex; align-items: center; justify-content: center; gap: 15px;">
+            <i class="fa-brands fa-google"></i> Continue with Google
+        </button>
+        
+        <button id="close-modal-btn" style="background: none; border: none; color: var(--text-muted); cursor: pointer; margin-top: 2rem; text-decoration: underline;" data-i18n="close">Cerrar</button>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #000; padding: 10rem 0 5rem; border-top: 1px solid #111;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 6rem;">
+                <div>
+                    <img src="assets/images/logo.png" style="height: 50px; margin-bottom: 2.5rem; filter: invert(1);" alt="LUNACITY">
+                    <p style="color: var(--text-muted); font-size: 0.9rem;" data-i18n="footer_about">Definiendo el lujo nocturno. Streetwear diseñado para quienes no duermen.</p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 2rem; font-size: 1rem;" data-i18n="footer_links_title">Navegación</h4>
+                    <ul style="list-style: none; color: var(--text-muted); font-size: 0.9rem; line-height: 2.5;">
+                        <li><a href="#shop" style="color: inherit; text-decoration: none;">Colección</a></li>
+                        <li><a href="#" style="color: inherit; text-decoration: none;">Términos</a></li>
+                        <li><a href="#" style="color: inherit; text-decoration: none;">Privacidad</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 2rem; font-size: 1rem;" data-i18n="footer_newsletter_title">Newsletter</h4>
+                    <div style="display: flex; border-bottom: 1px solid #333; padding-bottom: 0.5rem;">
+                        <input type="email" id="subscribe-email" placeholder="YOUR@EMAIL.COM" style="background: transparent; border: none; color: white; flex-grow: 1; outline: none; font-size: 0.8rem;">
+                        <button id="subscribe-btn" style="background: none; border: none; color: white; cursor: pointer;"><i class="fa-solid fa-arrow-right-long"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 8rem; padding-top: 3rem; border-top: 1px solid #111; display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); font-size: 0.7rem; letter-spacing: 0.2em;">
+                <span>© 2026 LUNACITY PREMIUM CLOTHING.</span>
+                <div style="display: flex; gap: 2rem; font-size: 1.1rem;">
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-tiktok"></i>
+                    <i class="fa-brands fa-x-twitter"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div id="notification">MENSAJE</div>
+
+    <!-- SCRIPTS (Non-module for max compatibility) -->
+    <script src="js/state.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/shop.js"></script>
+
+    <style>
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);}
+            40% {transform: translateY(-10px) translateX(-50%);}
+            60% {transform: translateY(-5px) translateX(-50%);}
+        }
+        .loading-spinner { opacity: 0.5; }
+    </style>
+</body>
+</html>
